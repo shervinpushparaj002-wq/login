@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login & Signup</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+    135deg,
+    #190000,
+    #7f1d1d,
+    #dc2626
+    );
+
+}
+
+
+
+/* CARD */
+
+
+.container{
+
+    width:420px;
+
+    padding:35px;
+
+    background:rgba(255,255,255,.12);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:25px;
+
+    box-shadow:
+    0 25px 50px rgba(0,0,0,.5);
+
+    color:white;
+
+    animation:slide .8s ease;
+
+}
+
+
+
+@keyframes slide{
+
+from{
+
+opacity:0;
+
+transform:translateY(50px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+
+
+
+/* TITLE */
+
+
+.title{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+
+
+.title h1{
+
+    font-size:34px;
+
+    color:#ff6b6b;
+
+}
+
+
+
+.title i{
+
+    color:#fecaca;
+
+}
+
+
+
+
+
+/* INPUT */
+
+
+.input-box{
+
+    margin-bottom:18px;
+
+}
+
+
+
+.input-box label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+}
+
+
+
+.input-box input{
+
+    width:100%;
+
+    padding:13px 15px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+}
+
+
+
+.input-box input:focus{
+
+    box-shadow:
+
+    0 0 12px #ef4444;
+
+}
+
+
+
+
+.error{
+
+    color:#fecaca;
+
+    font-size:13px;
+
+    display:block;
+
+    margin-top:5px;
+
+}
+
+
+
+
+
+/* PASSWORD */
+
+
+.password-box{
+
+    position:relative;
+
+}
+
+
+
+.password-box i{
+
+    position:absolute;
+
+    right:15px;
+
+    top:14px;
+
+    color:#991b1b;
+
+    cursor:pointer;
+
+}
+
+
+
+
+
+/* CAPTCHA */
+
+
+.captcha-area{
+
+    display:flex;
+
+    gap:10px;
+
+}
+
+
+
+.captcha{
+
+    flex:1;
+
+    height:55px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #b91c1c,
+    #ef4444
+    );
+
+
+    color:white;
+
+    border-radius:12px;
+
+    border:2px dashed white;
+
+    font-size:23px;
+
+    letter-spacing:6px;
+
+    font-weight:bold;
+
+}
+
+
+
+.reload{
+
+    width:55px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#dc2626;
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+}
+
+
+
+.reload:hover{
+
+    background:#991b1b;
+
+}
+
+
+
+
+/* BUTTON */
+
+
+.btn{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:20px;
+
+    border:none;
+
+    border-radius:30px;
+
+
+    background:
+
+    linear-gradient(
+    135deg,
+    #ef4444,
+    #991b1b
+    );
+
+
+    color:white;
+
+    font-size:17px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+
+
+.btn:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+
+    0 12px 30px rgba(220,38,38,.5);
+
+}
+
+
+
+
+
+/* TOGGLE */
+
+
+.switch{
+
+    text-align:center;
+
+    margin-top:22px;
+
+}
+
+
+
+.switch span{
+
+    color:#fecaca;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+
+
+
+
+.signup-field{
+
+    display:none;
+
+}
+
+
+
+
+
+@media(max-width:480px){
+
+.container{
+
+    width:90%;
+
+    padding:25px;
+
+}
+
+
+.title h1{
+
+    font-size:28px;
+
+}
+
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<form id="form">
+
+
+<div class="title">
+
+<h1>
+
+<i class="fa-solid fa-user-shield"></i>
+
+<span id="formTitle">
+Login
+</span>
+
+</h1>
+
+</div>
+
+
+
+<!-- ID -->
+
+
+<div class="input-box">
+
+
+<label>
+
+<i class="fa-solid fa-id-card"></i>
+
+ID
+
+</label>
+
+
+<input 
+type="text"
+id="id"
+placeholder="Enter your ID">
+
+
+<small class="error" id="idError"></small>
+
+
+</div>
+
+
+
+
+
+<!-- NAME -->
+
+
+<div class="input-box signup-field" id="nameField">
+
+
+<label>
+
+<i class="fa-solid fa-user"></i>
+
+Name
+
+</label>
+
+
+<input 
+type="text"
+id="name"
+placeholder="Enter your name">
+
+
+<small class="error" id="nameError"></small>
+
+
+</div>
+
+
+
+
+
+<!-- EMAIL -->
+
+
+<div class="input-box signup-field" id="emailField">
+
+
+<label>
+
+<i class="fa-solid fa-envelope"></i>
+
+Email
+
+</label>
+
+
+<input 
+type="email"
+id="email"
+placeholder="Enter your email">
+
+
+<small class="error" id="emailError"></small>
+
+
+</div>
+
+
+
+
+
+<!-- PASSWORD -->
+
+
+<div class="input-box">
+
+
+<label>
+
+<i class="fa-solid fa-lock"></i>
+
+Password
+
+</label>
+
+
+<div class="password-box">
+
+
+<input 
+type="password"
+id="password"
+placeholder="Enter password">
+
+
+<i class="fa-solid fa-eye" id="eye"></i>
+
+
+</div>
+
+
+<small class="error" id="passwordError"></small>
+
+
+</div>
+
+
+
+
+<!-- CAPTCHA -->
+
+
+<div class="input-box">
+
+
+<label>
+
+<i class="fa-solid fa-shield"></i>
+
+Captcha
+
+</label>
+
+
+
+<div class="captcha-area">
+
+
+<div class="captcha" id="captcha"></div>
+
+
+<button type="button"
+class="reload"
+onclick="generateCaptcha()">
+
+↻
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+<input 
+type="text"
+id="userCaptcha"
+placeholder="Enter captcha"
+style="width:100%;padding:13px;border-radius:12px;border:none;">
+
+
+<small class="error" id="captchaError"></small>
+
+
+
+<button class="btn" type="submit">
+
+Login
+
+</button>
+
+
+
+<p class="switch">
+
+<span id="toggle">
+
+Create Account
+
+</span>
+
+</p>
+
+
+
+</form>
+
+
+</div>
+<script>
+
+let captchaCode = "";
+
+let isLogin = true;
+
+
+
+// CAPTCHA GENERATION
+
+function generateCaptcha(){
+
+    let characters =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+
+    captchaCode = "";
+
+
+    for(let i=0;i<6;i++){
+
+        captchaCode += characters.charAt(
+            Math.floor(Math.random()*characters.length)
+        );
+
+    }
+
+
+    document.getElementById("captcha").innerText = captchaCode;
+
+    document.getElementById("userCaptcha").value = "";
+
+}
+
+
+generateCaptcha();
+
+
+
+
+
+// ELEMENTS
+
+
+const toggle = document.getElementById("toggle");
+
+const title = document.getElementById("formTitle");
+
+const nameField = document.getElementById("nameField");
+
+const emailField = document.getElementById("emailField");
+
+const button = document.querySelector(".btn");
+
+
+
+
+
+// LOGIN / SIGNUP SWITCH
+
+
+toggle.addEventListener("click",()=>{
+
+
+    isLogin = !isLogin;
+
+
+    clearErrors();
+
+
+
+    if(isLogin){
+
+
+        title.innerText="Login";
+
+        button.innerText="Login";
+
+        toggle.innerText="Create Account";
+
+
+        nameField.style.display="none";
+
+        emailField.style.display="none";
+
+
+    }
+
+    else{
+
+
+        title.innerText="Signup";
+
+        button.innerText="Create Account";
+
+
+        toggle.innerText="Already have account? Login";
+
+
+        nameField.style.display="block";
+
+        emailField.style.display="block";
+
+
+    }
+
+
+    generateCaptcha();
+
+
+});
+
+
+
+
+
+
+
+// PASSWORD SHOW HIDE
+
+
+const eye=document.getElementById("eye");
+
+
+eye.addEventListener("click",()=>{
+
+
+let password=document.getElementById("password");
+
+
+if(password.type==="password"){
+
+
+    password.type="text";
+
+    eye.classList.remove("fa-eye");
+
+    eye.classList.add("fa-eye-slash");
+
+
+}
+
+else{
+
+
+    password.type="password";
+
+    eye.classList.remove("fa-eye-slash");
+
+    eye.classList.add("fa-eye");
+
+
+}
+
+
+});
+
+
+
+
+
+
+
+// CLEAR ERROR
+
+
+function clearErrors(){
+
+
+document.querySelectorAll(".error").forEach(error=>{
+
+    error.innerText="";
+
+});
+
+
+}
+
+
+
+
+
+
+
+
+// FORM SUBMIT
+
+
+document.getElementById("form").addEventListener("submit",
+function(event){
+
+
+event.preventDefault();
+
+
+clearErrors();
+
+
+
+let valid=true;
+
+
+
+let id=document.getElementById("id").value.trim();
+
+let name=document.getElementById("name").value.trim();
+
+let email=document.getElementById("email").value.trim();
+
+let password=document.getElementById("password").value.trim();
+
+let userCaptcha=document
+.getElementById("userCaptcha")
+.value.trim();
+
+
+
+
+
+
+// ID CHECK
+
+
+if(id===""){
+
+
+document.getElementById("idError").innerText=
+"ID is required";
+
+
+valid=false;
+
+
+}
+
+else if(!/^[0-9]+$/.test(id)){
+
+
+document.getElementById("idError").innerText=
+"ID should contain numbers only";
+
+
+valid=false;
+
+
+}
+
+
+
+
+
+
+// SIGNUP CHECK
+
+
+if(!isLogin){
+
+
+
+if(name===""){
+
+
+document.getElementById("nameError").innerText=
+"Name is required";
+
+
+valid=false;
+
+
+}
+
+else if(!/^[A-Za-z ]+$/.test(name)){
+
+
+document.getElementById("nameError").innerText=
+"Enter valid name";
+
+
+valid=false;
+
+
+}
+
+
+
+
+if(email===""){
+
+
+document.getElementById("emailError").innerText=
+"Email is required";
+
+
+valid=false;
+
+
+}
+
+else if(
+!email.match(
+/^[^\s@]+@[^\s@]+\.[^\s@]+$/
+)
+){
+
+
+document.getElementById("emailError").innerText=
+"Enter valid email";
+
+
+valid=false;
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+// PASSWORD CHECK
+
+
+if(password===""){
+
+
+document.getElementById("passwordError").innerText=
+"Password is required";
+
+
+valid=false;
+
+
+}
+
+else if(password.length < 8){
+
+
+document.getElementById("passwordError").innerText=
+"Password must be minimum 8 characters";
+
+
+valid=false;
+
+
+}
+
+
+
+
+
+
+
+
+// CAPTCHA CHECK
+
+
+if(userCaptcha===""){
+
+
+document.getElementById("captchaError").innerText=
+"Captcha is required";
+
+
+valid=false;
+
+
+}
+
+else if(userCaptcha!==captchaCode){
+
+
+document.getElementById("captchaError").innerText=
+"Wrong captcha";
+
+
+generateCaptcha();
+
+
+valid=false;
+
+
+}
+
+
+
+
+
+
+
+
+// SUCCESS
+
+
+if(valid){
+
+
+
+if(isLogin){
+
+
+alert("Login Successful");
+
+
+window.location.href="bootstack.html";
+
+
+}
+
+else{
+
+
+alert("Signup Successful");
+
+
+// Reset to login
+
+
+isLogin=true;
+
+
+title.innerText="Login";
+
+button.innerText="Login";
+
+toggle.innerText="Create Account";
+
+
+nameField.style.display="none";
+
+emailField.style.display="none";
+
+
+document.getElementById("form").reset();
+
+
+generateCaptcha();
+
+
+}
+
+
+
+}
+
+
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>
